@@ -440,19 +440,33 @@ The notes are not a complete task list.
 
 **Team LiveMinutes:** Aatmaj Amol Salunke, Ashmit Gupta and Jithin Veeragandham. Ashmit Gupta originated the project.
 
-**Who owned what**
+**Who owned what** (checked against the git history)
 
 - **Aatmaj Amol Salunke**
-  - Action items evaluation: the Gemini row, the LLM judge and its check against hand labels, the wrong owner rate, the decision rule, and the analysis of what Gemini missed on AMI.
-  - In the product: approval by every attendee (Force approve and the seven-day close), the Stop button, the source chips, the action item fallback, and the meeting page UI.
-  - Also MODEL_CARD.md, THREAT_MODEL.md, the smoke table and the final repo docs.
+  - **Meeting bot, first version:** the Attendee and Groq bridge with the consent gate in the chat, built in Aatmaj's earlier `ai-capstone` repo (Nov 4, 2026). Jithin then brought it into this repo.
+  - **Action items:** the rules and zero-shot baselines, and the scorer.
+  - **Action items evaluation:** the final Gemini reruns, the LLM judge and its check against hand labels, the wrong owner rate, the decision rule, and the analysis of what Gemini missed on AMI.
+  - **Data and summaries:** the review of the synthetic meetings, the extra Gemini summary runs (seeds 43 to 46), and the summary failure cases.
+  - **Meeting app, built:** the meeting page UI and its backend (access codes, edit log, Demo mode), the source chips, and the connection from the live notes to the page.
+  - **Meeting app, rebuilt from Jithin's first versions:**
+    - approval by every attendee, now with Force approve and the seven-day close;
+    - the Stop LiveMinutes button, which replaced his End button;
+    - the evidence lines and "owner unclear" in his baseline fallback.
+  - **Ask:** the off-topic defense.
+  - **Docs:** MODEL_CARD.md (apart from the Ask section), THREAT_MODEL.md, the smoke table and the final repo docs.
 - **Jithin Veeragandham**
-  - The synthetic dataset and the summary feature, end to end.
-  - Deployment and operations: Google Cloud, the deploy gate, rollback, monitoring and the drift alarm.
+  - **Meeting bot in this repo:** brought the bridge in and extended it. He split it into modules and added the live transcript page, the Teams speaker fixes and the Docker image.
+  - **Synthetic dataset:** the generator and the 100 meetings.
+  - **Live notes:** the LLM summarizer (one call writes the summary and the action items; Gemini in the release), prompt tuning and the `band` prompt. He also scored the first LLM action items row.
+  - **Meeting app:** the first versions of approval by every attendee (with an organizer override), the End button, and the baseline fallback engine with its rollback switch. Also Pause / Resume.
+  - **Deployment and operations:** Google Cloud, the deploy gate, rollback, monitoring and the drift alarm. He is also the data steward.
   - Jithin also assembled the final report.
 - **Ashmit Gupta**
-  - The Ask Q&A bot, end to end: chunking, Postgres and pgvector, the retrievers and filters, confidence and citations.
-  - Its evaluation, and the QA bot section of the model card.
+  - **Ask (the Q&A bot), end to end:** chunking, Postgres and pgvector, the retrievers and filters, confidence and citations, the answer LLM, and the Ask panel in the meeting page.
+  - **Ask evaluation:** the question sets, the retrieval benchmark and answer accuracy, and the Ask section of the model card.
+  - **Summary baselines:** TextRank and BART on AMI with multi-seed runs, and most of the summary evaluation code.
+
+Aatmaj and Jithin wrote RELEASE_PLAN.md together.
 
 **Timeline**
 
